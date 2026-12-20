@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Pocket — Personal Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Pocket home"><span class="brand-mark">p</span><span>Pocket<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="#overview"><span class="side-icon">▦</span> Overview</a>
+      <a class="side-link" href="#transactions"><span class="side-icon">↕</span> Transactions</a>
+      <a class="side-link" href="#monthly"><span class="side-icon">▥</span> Monthly report</a>
+      <div class="sidebar-bottom"><div class="tip-icon">✦</div><strong>Small steps add up.</strong><p>Keep an eye on your spending and make room for what matters.</p><span class="version">POCKET · PERSONAL FINANCE</span></div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar"><div><div class="eyebrow">YOUR MONEY, IN FOCUS</div><h1>Good to see you<span class="wave"> ✦</span></h1><p class="subheading">Here’s what’s happening with your money.</p></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><div class="avatar">P</div></div></header>
+
+      <section class="summary-grid" id="overview" aria-label="Spending summary">
+        <article class="summary-card total-card"><div class="card-top"><span>Total spending</span><span class="card-icon violet">↗</span></div><div class="metric" id="totalSpent">₹0</div><div class="metric-foot"><span class="status-dot"></span><span id="totalCaption">Across all recorded expenses</span></div><div class="card-decoration"></div></article>
+        <article class="summary-card month-card"><div class="card-top"><span>This month</span><span class="card-icon blue">▦</span></div><div class="metric" id="monthSpent">₹0</div><div class="metric-foot"><span class="muted-dot"></span><span id="monthCaption">Current month spending</span></div></article>
+        <article class="summary-card count-card"><div class="card-top"><span>Transactions</span><span class="card-icon orange">≋</span></div><div class="metric" id="expenseCount">0</div><div class="metric-foot"><span class="muted-dot"></span><span>Expenses recorded</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel add-panel" id="addExpensePanel">
+          <div class="panel-heading"><div><div class="eyebrow">NEW ENTRY</div><h2>Add an expense</h2></div><span class="plus-badge">＋</span></div>
+          <form id="expenseForm">
+            <label for="expenseTitle">What did you spend on?</label><input id="expenseTitle" name="title" type="text" placeholder="e.g. Coffee with friends" maxlength="60" required />
+            <div class="form-row"><div><label for="expenseAmount">Amount (₹)</label><div class="amount-wrap"><span>₹</span><input id="expenseAmount" name="amount" type="number" min="0.01" max="100000000" step="0.01" placeholder="0.00" required /></div></div><div><label for="expenseDate">Date</label><input id="expenseDate" name="date" type="date" required /></div></div>
+            <label for="expenseCategory">Category</label><select id="expenseCategory" name="category"><option value="Food & dining">🍜 &nbsp; Food & dining</option><option value="Transport">🚕 &nbsp; Transport</option><option value="Shopping">🛍️ &nbsp; Shopping</option><option value="Bills & utilities">💡 &nbsp; Bills & utilities</option><option value="Entertainment">🎬 &nbsp; Entertainment</option><option value="Health">💊 &nbsp; Health</option><option value="Education">📚 &nbsp; Education</option><option value="Other">✦ &nbsp; Other</option></select>
+            <button class="primary-button" type="submit">Add expense <span>↗</span></button><p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="panel monthly-panel" id="monthly"><div class="panel-heading"><div><div class="eyebrow">SPENDING OVERVIEW</div><h2>Monthly expenses</h2></div><select id="chartYear" class="year-select" aria-label="Select year"></select></div><div class="chart-total"><strong id="yearTotal">₹0</strong><span>spent this year</span></div><div class="chart-wrap"><div class="y-labels"><span>₹<span id="axisTop">0</span></span><span>₹<span id="axisMid">0</span></span><span>₹0</span></div><div class="chart" id="monthlyChart" role="img" aria-label="Monthly spending bar chart"></div></div><div class="chart-legend"><span><i></i> Monthly spending</span><span id="chartHint">Select a month below to filter transactions</span></div></article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions"><div class="transactions-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent transactions</h2><p class="panel-subtitle" id="transactionSubtitle">All your expenses in one place.</p></div><div class="filters"><select id="monthFilter" aria-label="Filter by month"><option value="all">All months</option></select><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills & utilities</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th class="amount-column">AMOUNT</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="expenseList"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-illustration">↗</div><strong>No expenses yet</strong><p>Add your first expense to start tracking where your money goes.</p></div></div>
+        <div class="table-footer"><span id="visibleCount">Showing 0 transactions</span><span>Stored on this device <span class="secure-dot">●</span></span></div>
+      </section>
+      <footer class="footer"><span>Made for mindful spending.</span><span>POCKET <b>·</b> KEEP IT IN CHECK</span></footer>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
